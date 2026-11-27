@@ -49,6 +49,24 @@ Brave plan or your own SearXNG. The server allows 64 upstream calls at once; bey
 answers 502 "Web results are unavailable" within 2 s instead of piling up.
 With 1,500 users all typing different queries, p95 was 2.3 s with 1.4% such errors.
 
+## AWS: pay only while people search (scripts/aws/deploy.sh)
+
+The page is static files in a private S3 bucket behind CloudFront; `/api/*` goes through the
+same CloudFront domain to a Lambda function (Java 21 + Lambda Web Adapter + SnapStart). Nothing
+runs between visits. The first search after a quiet spell restores a snapshot (about 1 s)
+instead of booting Spring (15 s).
+
+```bash
+aws configure                        # once: access key, region (e.g. ap-south-1)
+bash scripts/aws/deploy.sh           # first run ~10 min (CloudFront), later runs ~4 min
+BRAVE_API_KEY=... bash scripts/aws/deploy.sh   # optional: Brave instead of open sources
+```
+
+Re-running the script ships the current commit. Guards: the bucket and function accept only
+this CloudFront distribution, and reserved concurrency caps Lambda at 10 copies.
+Roll back: `aws lambda update-alias --function-name searchforge-api --name live
+--function-version <previous number>`.
+
 ## Roll back
 
 Preferred: on GitHub, open the merged PR, click **Revert**, merge the revert PR.
