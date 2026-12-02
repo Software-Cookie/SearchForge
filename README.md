@@ -1,4 +1,21 @@
-# SearchForge
+<div align="center">
+
+<img src=".github/assets/banner.svg" alt="SearchForge: a web search engine built from first principles in Java 21" width="100%">
+
+<br>
+
+[![Live demo searchforge.onrender.com](https://img.shields.io/badge/Live_demo_searchforge.onrender.com-3b82f6?style=for-the-badge&logo=render&logoColor=white)](https://searchforge.onrender.com)
+[![CI](https://img.shields.io/github/actions/workflow/status/Software-Cookie/SearchForge/ci.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white)](https://github.com/Software-Cookie/SearchForge/actions/workflows/ci.yml)
+![Java 21](https://img.shields.io/badge/Java_21-1e293b?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-1e293b?style=for-the-badge&logo=springboot&logoColor=6DB33F)
+![React 19](https://img.shields.io/badge/React_19-1e293b?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Coverage 96-99%](https://img.shields.io/badge/Coverage_96--99%-fb923c?style=for-the-badge)
+
+**[Modules](#what-is-in-the-code) · [Results](#targets-and-measured-results) · [Run locally](#run-locally) · [API](#api) · [Quality](#quality-gates) · [Design](#design-decisions)**
+
+</div>
+
+<br>
 
 A clean, Google-style search page with **live internet results** (web pages, blogs, websites
 and images), backed by a web search engine written from first principles in Java 21: a polite
@@ -14,7 +31,7 @@ Live results come from one of three providers, chosen automatically (ADR-003):
 | SearXNG, self-hosted | `SEARXNG_URL` | Google CSE web results, Bing Images, Commons (free, no key) |
 | Open sources (default) | nothing | Wikipedia, sites from Hacker News, Openverse and Commons images |
 
-**Live demo:** not deployed yet. See `docs/OPERATIONS.md` and the Go-Live plan.
+**Live demo:** [searchforge.onrender.com](https://searchforge.onrender.com)
 Free hosting note: the first visit after 15 idle minutes takes about a minute to wake the server.
 
 ## What is in the code
@@ -52,6 +69,9 @@ Numbers appear here only after a reproducible run. History and commands: [docs/R
 Requirements: JDK 21, Node 24. Windows PowerShell shown; use `./gradlew` on macOS/Linux.
 
 ```powershell
+# 0. Get the code
+git clone https://github.com/Software-Cookie/SearchForge.git; cd SearchForge
+
 # 1. Build an offline demo index from this repo's own guide (no crawling needed)
 .\gradlew.bat :sf-indexer:run --args="--markdown docs/guide/parts --base-url https://github.com/Software-Cookie/SearchForge/blob/main/docs/guide/parts/ --out data/index/demo"
 
@@ -111,3 +131,10 @@ JaCoCo gate of 80% line coverage per module. CI also runs the UI type check, tes
 - [ADR-003](docs/adr/ADR-003-live-web-search-providers.md): live internet results through Brave, SearXNG or open sources
 - [Architecture](docs/architecture.md), [Operations](docs/OPERATIONS.md), [Security](SECURITY.md)
 - Theory for every algorithm: [docs/guide/](docs/guide/)
+
+
+<div align="center">
+<br>
+<img src=".github/assets/footer.svg" width="100%" alt="">
+<sub>Built by <a href="https://github.com/Software-Cookie">Sivaprasad Pearlapaati</a> · <a href="https://sivaprasad.live">sivaprasad.live</a></sub>
+</div>
